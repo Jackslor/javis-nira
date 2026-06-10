@@ -1,0 +1,45 @@
+---
+description: TypeScript, RSC, Server Actions, and data-fetching conventions
+globs: src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Coding Standards
+
+## Components & Data
+
+- **Server Components:** default for all pages; no `'use client'` unless needed
+- **`'use client'` only when:** `useState`, `useEffect`, event handlers, browser APIs
+- **Data fetching:** Supabase server client in server components
+- **Mutations:** Next.js Server Actions in `src/actions/`
+- **Error handling:** `try/catch` in API routes and server actions
+- **Loading:** every async route needs `loading.tsx` or `Suspense`
+- **API shape:** return `{ data, error }` consistently
+- **Validation:** Zod for all API input
+
+## Example — Server Action response
+
+```typescript
+// ✅ GOOD
+return { data: campaign, error: null };
+// ❌ BAD — raw throw to client without handling
+throw new Error(dbError.message);
+```
+
+## Example — when to use client
+
+```tsx
+// ✅ Server Component (default)
+export default async function CampaignPage() {
+  const supabase = await createClient();
+  const { data } = await supabase.from('campaigns').select('*');
+  return <CampaignList campaigns={data} />;
+}
+
+// ✅ Client only for interactivity
+'use client';
+export function CampaignForm() {
+  const [title, setTitle] = useState('');
+  // ...
+}
+```

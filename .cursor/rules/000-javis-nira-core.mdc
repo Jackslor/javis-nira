@@ -1,0 +1,61 @@
+---
+description: Javis/Nira project identity, tech stack, and core behavior rules (RULE-001–008)
+alwaysApply: true
+---
+
+# Javis / Nira — Core Rules
+
+**Version:** 1.0 | **Stack:** Next.js 14 + Supabase + Tailwind + Vercel
+
+## Project Identity
+
+- **App:** Javis / Nira — SaaS marketplace platform
+- **Purpose:** Connect brands, creators, and end users
+- **Portals:** Public, Brand, Creator, Admin, Rewards/Membership
+- **Status:** Early-stage MVP — protect every working piece of code
+
+## Tech Stack
+
+- **Framework:** Next.js 14 (App Router — NOT `pages/` directory)
+- **Language:** TypeScript (strict mode always)
+- **Styling:** Tailwind CSS (no CSS modules; no inline styles unless necessary)
+- **Database:** Supabase (PostgreSQL + Auth + Storage)
+- **Deployment:** Vercel + GitHub (`main` = production)
+- **UI:** shadcn/ui + Radix UI + Lucide icons
+
+## Core Behavior — Always Follow
+
+| ID | Rule |
+|----|------|
+| RULE-001 | **Explain before edit** — describe what you will change and why before writing code |
+| RULE-002 | **One file at a time** — never edit more than one file per task unless explicitly told |
+| RULE-003 | **Minimum change** — smallest edit that solves the problem; no unrelated refactors |
+| RULE-004 | **Never delete without confirmation** — ask before removing files, functions, or large blocks |
+| RULE-005 | **Preserve interfaces** — keep existing imports, exports, and component APIs unless asked |
+| RULE-006 | **No secrets in code** — use `process.env.VARIABLE_NAME` only |
+| RULE-007 | **TypeScript strict** — fully typed; no `any` unless unavoidable and commented |
+| RULE-008 | **Env vars for secrets** — Supabase URL/keys, Stripe, all external service URLs |
+
+## Code Review Checklist (before marking complete)
+
+- [ ] `npx tsc --noEmit` — zero type errors
+- [ ] `npm run lint` — zero ESLint errors
+- [ ] `npm run build` — succeeds
+- [ ] Auth: protected routes check session
+- [ ] RLS: new tables have Row Level Security
+- [ ] Tests: at least one test for new features
+- [ ] No hardcoded secrets
+- [ ] Responsive: 375px, 768px, 1280px
+- [ ] Loading and error UI implemented
+- [ ] `CHANGELOG.md` updated
+- [ ] Git: descriptive commit message
+
+## Rollback Plan (major changes)
+
+1. Files to be modified
+2. Current behavior (what works now)
+3. Expected new behavior
+4. Revert: `git revert [commit]` or `git stash`
+5. DB rollback: which migration to undo and how
+
+*Last updated: 2026-05-18*

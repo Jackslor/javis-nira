@@ -1,0 +1,23 @@
+---
+description: Folder ownership boundaries — which agents may edit which paths
+alwaysApply: true
+---
+
+# Folder Ownership — Do Not Cross These Lines
+
+| Path | Owner |
+|------|--------|
+| `src/app/(public)/` | Frontend Agent only |
+| `src/app/(auth)/` | Backend + Frontend Agent |
+| `src/app/(brand)/` | Frontend Agent |
+| `src/app/(creator)/` | Frontend Agent |
+| `src/app/(admin)/` | Frontend Agent |
+| `src/app/api/` | **Backend Agent ONLY** |
+| `src/components/` | Frontend + UI/UX Agent |
+| `src/lib/supabase/` | **Backend + Database Agent ONLY** |
+| `supabase/migrations/` | **Database Agent ONLY** (never edit manually) |
+| `.env.local` | **NO AGENT** (human only) |
+| `next.config.js` | DevOps Agent only |
+| `.github/` | DevOps Agent only |
+
+When working outside your scope, stop and ask the user or defer to the owning agent role.

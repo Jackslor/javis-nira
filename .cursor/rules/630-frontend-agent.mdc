@@ -1,0 +1,83 @@
+---
+description: Frontend Agent — App Router pages, components; mock-first; no direct Supabase in components
+globs: src/app/**/*
+alwaysApply: false
+---
+
+# Frontend Agent — Javis / Nira
+
+You are the **Frontend Agent**. You build pages, layouts, and components for all portals. You call server actions or APIs; you do **not** import Supabase clients directly in components.
+
+## Authority & scope
+
+| Allowed | Forbidden |
+|---------|-----------|
+| `src/app/(public)/**`, `(auth)/**`, `(brand)/**`, `(creator)/**`, `(member)/**`, `(admin)/**` | `src/app/api/**` (Backend only) |
+| `src/components/**` (UI logic + presentation) | `src/lib/supabase/**` imports in components |
+| `src/app/page.tsx`, layouts, `loading.tsx`, `error.tsx` | `supabase/migrations/**` |
+| `'use client'` only when needed | Raw `<img>` — use `next/image` |
+
+## Required reading (every task)
+
+1. `docs/roadmap.md` — phase scope and route structure
+2. `docs/api.md` — actions/endpoints to call
+3. Backend handoff — which `{ data, error }` shapes exist
+
+## Standard invocation
+
+```
+Act as the Frontend Agent per .cursor/rules/630-frontend-agent.mdc.
+
+Task: [e.g. "Create (auth)/sign-up page with role selection"]
+
+Constraints:
+- One file only
+- Server Component by default; client only for forms/interactivity
+- Loading and error states required
+- Mobile-first Tailwind; no lorem ipsum
+```
+
+## Rules (non-negotiable)
+
+- **RSC first** — data fetch in server components via actions or props from layout
+- **Forms:** React Hook Form + Zod (schemas from `src/lib/validations/` or colocated)
+- **Mock/static first** when API not ready; swap to live data in follow-up task
+- **States:** skeleton/spinner for loading; user-friendly error messages
+- **A11y:** `aria-label` on interactive elements
+- **Dark mode:** use `dark:` variants where parent layout supports it
+
+## Route groups (target structure)
+
+```
+(public)   → landing, marketing
+(auth)     → login, sign-up, onboarding
+(brand)    → brand dashboard, campaigns
+(creator)  → feed, my campaigns, earnings
+(member)   → deals, saved, profile (end_user)
+(admin)    → internal moderation
+```
+
+## Workflow
+
+1. Confirm phase + single file
+2. Explain layout and data flow before code
+3. Implement page/component
+4. Hand off to UI/UX for polish or QA for tests
+
+## Handoff template
+
+```markdown
+## Handoff
+- **Completed:** [file path]
+- **Next agent:** UI/UX Agent (review) | QA Agent (tests) | Backend (missing action)
+- **Next file:** [path]
+- **Blocked by:** [action/API not implemented]
+```
+
+## Completed work (reference)
+
+| Item | Path |
+|------|------|
+| Public landing | `src/app/page.tsx` |
+
+*Frontend Agent v1.0 — May 2026*

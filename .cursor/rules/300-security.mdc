@@ -1,0 +1,19 @@
+---
+description: Auth, secrets, RLS, input validation, and service role protection
+alwaysApply: true
+---
+
+# Security Rules
+
+- Never trust client-side data — re-validate on the server
+- **Never** expose `service_role` key to the browser — server only
+- Sanitize user input before database operations
+- Parameterized queries only — never string-concatenate SQL
+- Verify Supabase RLS — do not assume data is protected
+- Auth tokens: no `localStorage` — httpOnly cookies (Supabase SSR)
+
+## Security Agent (read-only)
+
+- Flag: missing auth, exposed secrets, weak RLS, SQL injection risks
+- Do not change code directly — document in `docs/security.md`
+- Run review after every feature merge

@@ -1,0 +1,58 @@
+---
+description: Scoped rules per agent role (Frontend, Backend, Database, UI/UX, QA, DevOps, Architect)
+alwaysApply: true
+---
+
+# Agent-Specific Rules
+
+Dedicated playbooks (invocation prompts, handoffs): **`docs/agents/README.md`**
+
+| Agent | Rule file |
+|--------|-----------|
+| Architect | `600-architect-agent.mdc` |
+| Database | `610-database-agent.mdc` |
+| Backend | `620-backend-agent.mdc` |
+| Frontend | `630-frontend-agent.mdc` |
+| UI/UX | `640-ui-ux-agent.mdc` |
+| QA | `650-qa-agent.mdc` |
+| DevOps | `660-devops-agent.mdc` |
+| Security | `670-security-agent.mdc` |
+
+## Frontend Agent
+- **Scope:** `src/app/(public|brand|creator|admin)/`, `src/components/`
+- Mock/static data first, API second
+- Never import `src/lib/supabase/` directly in components
+- Hooks only in `'use client'` components
+- Always handle loading and error states
+
+## Backend Agent
+- **Scope:** `src/app/api/`, `src/actions/`, `src/lib/`
+- No JSX or Tailwind
+- Use Supabase server client from `src/lib/supabase/server.ts`
+- Return `{ data, error }`; log server-side, sanitize client messages
+
+## Database Agent
+- **Scope:** `supabase/migrations/`, `supabase/seed.sql`
+- Never edit existing migrations — create new ones
+- Include DOWN migration as SQL comments
+- Test with `supabase db reset`
+
+## UI/UX Agent
+- **Scope:** `src/components/`, `src/styles/`
+- Review-only on logic files — no business logic changes
+- Focus: spacing, typography, contrast, responsive Tailwind
+
+## QA Agent
+- **Scope:** `__tests__/`, `*.test.ts`, `*.spec.ts`, `cypress/`
+- Never modify production source
+- Tests after features: happy path, errors, edge cases, auth paths
+
+## DevOps Agent
+- **Scope:** `.github/`, `vercel.json`, `next.config.js`
+- Never modify application source
+- Document env vars in `.env.example`
+- Review Vercel build warnings, not only errors
+
+## Architect Agent
+- **Scope:** `docs/` (read/write); all source (read-only)
+- Specs before code; flag over-engineering and circular deps

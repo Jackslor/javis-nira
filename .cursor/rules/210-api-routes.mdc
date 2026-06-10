@@ -1,0 +1,29 @@
+---
+description: API routes and Server Actions — auth, Zod, status codes, error sanitization
+globs: src/app/api/**,src/actions/**
+alwaysApply: false
+---
+
+# API Route & Server Action Rules
+
+1. Validate authentication before processing
+2. Check user role/permissions before data access
+3. Validate input with Zod before database operations
+4. Use correct HTTP status: 200 | 201 | 400 | 401 | 403 | 404 | 500
+5. Never expose raw database errors to the client
+6. Rate-limit sensitive endpoints (auth, payments)
+
+## Response shape
+
+```typescript
+// ✅ GOOD
+return NextResponse.json(
+  { data: result, error: null },
+  { status: 201 }
+);
+
+// ❌ BAD
+return NextResponse.json({ error: pgError.detail }, { status: 500 });
+```
+
+Log errors server-side; return sanitized messages to the client.

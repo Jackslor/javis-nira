@@ -1,0 +1,30 @@
+---
+description: Mobile-first UI, Tailwind tokens, accessibility, and loading/error states
+globs: src/**/*.{tsx,css},src/components/**
+alwaysApply: false
+---
+
+# UI/UX Rules
+
+- **Mobile first:** design for 375px, then scale up
+- **Spacing:** Tailwind scale only (`p-4`, `p-6`, `gap-4`) — no arbitrary `px` unless required
+- **Typography:** `text-sm`, `text-base`, `text-lg` from design scale
+- **Colors:** tokens from `tailwind.config.js` only
+- **Dark mode:** `dark:` variants from day one
+- **A11y:** `aria-label` on all interactive elements
+- **Loading:** skeleton or spinner — never blank screens
+- **Errors:** user-friendly messages — never raw error objects
+- **Copy:** no Lorem ipsum in production — realistic placeholders
+- **Aesthetic:** clean, minimal, premium — no cluttered layouts
+
+## Example
+
+```tsx
+// ✅ GOOD
+<Button aria-label="Create campaign" disabled={isPending}>
+  {isPending ? <Spinner /> : 'Create'}
+</Button>
+
+// ❌ BAD
+<button onClick={submit}>{error?.message}</button>
+```

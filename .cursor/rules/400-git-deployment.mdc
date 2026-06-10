@@ -1,0 +1,42 @@
+---
+description: Git workflow, Vercel deploy checks, dependencies, and documentation updates
+alwaysApply: true
+---
+
+# Git Workflow
+
+- Branches: `feat/[feature-name]`
+- Commit format: `[type]: [description]` — types: `feat` | `fix` | `style` | `refactor` | `docs` | `test` | `chore`
+- Example: `feat: add campaign creation form for brand portal`
+- Never push to `main` directly — PR + review
+- Commit after every stable milestone
+- List modified files in commit body
+- Never push if: build fails, TypeScript errors, or lint fails
+
+## Pre-deploy (Vercel)
+
+```bash
+npm run build && npm run lint
+npx tsc --noEmit
+```
+
+- Set all env vars in Vercel dashboard before deploy
+- Never import server-only packages in client components
+- Use `next/image` — never raw `<img>`
+- Warn if new dependency > 50KB gzipped (check bundlephobia.com)
+
+## Dependencies
+
+- Check if package already exists before installing
+- No duplicate-purpose packages
+- Prefer shadcn/ui ecosystem
+- Comment why each new package was added
+
+## Documentation (after each feature)
+
+| File | When |
+|------|------|
+| `README.md` | New setup steps |
+| `docs/api.md` | New API routes |
+| `docs/schema.md` | Schema changes |
+| `CHANGELOG.md` | Date, feature, files changed |

@@ -1,0 +1,33 @@
+---
+description: Migrations, RLS, Supabase clients, types, and storage policies
+globs: supabase/**,src/lib/supabase/**,src/types/database.ts
+alwaysApply: false
+---
+
+# Supabase / Database Rules
+
+- **Never** write direct SQL to production
+- **All schema changes** → new file in `supabase/migrations/`
+- **Naming:** `[timestamp]_[description].sql`
+- **Every table:** `id` (uuid), `created_at`, `updated_at`
+- **RLS:** enabled on ALL tables — no exceptions
+- **Policies:** separate policies for SELECT, INSERT, UPDATE, DELETE
+- **Server client:** server components and actions only
+- **Browser client:** `'use client'` components only
+- **Types:** regenerate after schema changes:
+  `supabase gen types typescript --project-id [ID] > src/types/database.ts`
+- **Storage:** explicit public/private policies per bucket
+- **Never** edit existing migration files — create new ones
+- **Rollback:** document DOWN migration as SQL comments
+- **Local test:** `supabase db reset`
+- **Document** each table's purpose in SQL comments
+
+## RLS example pattern
+
+```sql
+ALTER TABLE campaigns ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY "Brands read own campaigns"
+  ON campaigns FOR SELECT
+  USING (auth.uid() = brand_user_id);
+```
